@@ -1,0 +1,14 @@
+[Unit]
+Description=JBL Quantum 400 Game/Chat wheel driver
+Documentation=file:%h/Projects/jbl-quantum-400-linux/README.md
+After=pipewire-pulse.service wireplumber.service
+Wants=pipewire-pulse.service
+
+[Service]
+Type=simple
+ExecStart=%h/Projects/jbl-quantum-400-linux/jbl400_driver.py --config %h/Projects/jbl-quantum-400-linux/config.toml --verbose
+Restart=on-failure
+RestartSec=2
+
+[Install]
+WantedBy=default.target

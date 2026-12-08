@@ -1,0 +1,8 @@
+# JBL Quantum 400 (0ecb:2039)
+# Consumer Control input device (diagnostics only) - uaccess for the active session.
+SUBSYSTEM=="input", ATTRS{idVendor}=="0ecb", ATTRS{idProduct}=="2039", KERNEL=="event*", TAG+="uaccess"
+
+# The Game/Chat wheel sends a vendor HID report 0x10 on hidraw.
+# Grant access to the "audio" group; unlike uaccess this is applied by
+# udevadm trigger without unplugging the headset.
+SUBSYSTEM=="hidraw", ATTRS{idVendor}=="0ecb", ATTRS{idProduct}=="2039", GROUP="audio", MODE="0660"

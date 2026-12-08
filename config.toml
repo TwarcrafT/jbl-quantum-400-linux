@@ -1,0 +1,53 @@
+# JBL Quantum 400 Game/Chat wheel driver configuration
+#
+# The balance wheel sends HID report 0x10 with a value 0x00..0x10
+# (center = 0x08). The card is switched to the "pro-audio" profile, which
+# exposes two hardware sinks: hw:0,0 (Game) and hw:0,1 (Chat). No virtual
+# mixers or loopbacks are used.
+
+[driver]
+# Value of the system volume sliders. They always stay at this value;
+# attenuation happens inside the headset (see below).
+master_volume_percent = 100
+
+# Attenuation at the extreme wheel position, in dB.
+fade_min_db = -50
+
+# "audio" (cosine / equal-power taper - recommended: the first clicks
+# barely change the level), "quadratic", or "linear".
+fade_curve = "audio"
+
+# Dead zone around the center, in percent of the scale (12% = one click).
+dead_zone_percent = 12
+
+# Reverse the wheel direction if needed.
+invert_wheel = false
+
+# Swap pro-output-0 / pro-output-1 if game and chat are reversed.
+swap_channels = false
+
+# hidraw device path (empty = auto).
+hid_device = ""
+
+# Automatically assign new streams to the right channel.
+route_apps = true
+
+# How often to check for new streams (seconds).
+poll_interval = 0.5
+
+
+# Order matters: first = GAME, second = CHAT.
+[[channel]]
+name = "alsa_output.usb-JBL_Quantum_400-00.pro-output-0"
+description = "JBL Game"
+
+[[channel]]
+name = "alsa_output.usb-JBL_Quantum_400-00.pro-output-1"
+description = "JBL Chat"
+
+
+# Substrings of application.name (case-insensitive).
+[apps]
+chat = ["legcord", "discord", "mumble", "teamspeak", "zoom", "skype"]
+game = ["deadlock", "firefox", "chrome", "chromium", "steam", "wine"]
+unmatched_to_game = true
